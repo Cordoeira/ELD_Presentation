@@ -1,0 +1,220 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Apresentação ENMC 2025 - Pedro M. Cordoeira
+% Tema: Análise de Desempenho na Amostragem de Parâmetros Cosmológicos Multidimensionais
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% 1- Overview da aplicação
+    % Escopo do projeto ; Ampliação
+    % O que diferencia o OPAL? (integração com o JIRA e automação dos processos)
+% 2- Arquitetura da aplicação
+    % Diagrama de Engenharia de dados 
+    % Comunicação BE <-> LLM * ISSO QUE ELE QUER FOCO
+    % Detalhamento do mecanismo
+        % Prompt (USER) -> Processamento no Backend com extração das informações -> Output LLM
+        % Capability - 
+
+% 3 - Mudanças
+    % (i) Estudo aprofundado da estrutura linguística do Capability e dos prompts de usuário
+        % Copilot <-> Llama para treinamento e aprimoramento de respostas do modelo
+        % Exploração de novas estruturas de Prompt
+        % Falta de dados para treinamento
+            % Os dados de output são tão escassos que o modelo não sabe o que responder
+            % Coleta e tratamento dos dados do JIRA
+            % Infedinição da hierarquia de informação para o modelo
+
+% 4 - Estimativas:
+    % Entendimento do Capability e das hierarquias de informação para Engenharia de Prompt (SP21) (+- 6 pontos)
+    % Engenharia de Prompt com implementação de estrutura 2 e 3 de 6 (+- 6 pontos)
+
+    % Treinamento do modelo e evaluation de feedback SP 22 (+- 10 pontos)
+
+
+% 5 - COMO SE TESTA ISSO?
+
+    
+
+
+
+
+
+
+\documentclass[hyperref={colorlinks,citecolor=blue,linkcolor=blue,urlcolor=blue}]{beamer}
+
+\mode<presentation>
+{
+  \usetheme{Madrid}
+  \usecolortheme{default}
+  \usefonttheme{professionalfonts}
+  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{footline}{}
+  \setbeamertemplate{caption}[numbered]
+}
+
+\usepackage[brazil]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.multipart}
+
+% Ajuste opcional de proporção da tela (bom para apresentações online)
+\usepackage{pgfpages}
+\pgfpagesuselayout{resize to}[%
+  physical paper width=10in, physical paper height=6in]
+
+%--------------------------------------------------------------------
+% Informações principais
+%--------------------------------------------------------------------
+\title[]{OPAL - Por baixo do Capô}
+\author[Pedro Mineiro Cordoeira]{Pedro M. Cordoeira$^{1}$}
+\institute{
+$^{1}$Instituto de Pesquisas Eldorado - POA \quad
+}
+\date{Outubro de 2025}
+
+%--------------------------------------------------------------------
+\begin{document}
+
+%--------------------------------------------------------------------
+\begin{frame}
+  \titlepage
+\end{frame}
+
+%--------------------------------------------------------------------
+%\begin{frame}{Roteiro}
+%  \tableofcontents
+%\end{frame}
+
+%--------------------------------------------------------------------
+\section{Estrutura Central e Escopo do OPAL}
+\begin{frame}{Escopo do projeto}
+\begin{itemize}
+  \item Ferramenta auxílio e automação na criação de épicos e stories para coordenação de times em projetos.
+  \item Integração de métodos de hierarquização com auxílio de LLM's
+  \item Ferramenta com ampla capacidade de expansão.
+\end{itemize}
+
+
+\end{frame}
+
+%--------------------------------------------------------------------
+\begin{frame}{Arquitetura - Aspectos gerais}
+
+\centering
+\begin{tikzpicture}[
+    node distance=2.0cm,
+    every node/.style={font=\small\sffamily},
+    box/.style={rectangle, draw=blue!60!black, fill=blue!10, 
+                rounded corners, minimum width=3cm, minimum height=0.9cm, 
+                align=center, thick},
+    arrow/.style={<->, thick, >=Latex, blue!60!black},
+    dashedbox/.style={draw=blue!70!black, dashed, very thick, 
+                      inner sep=0.3cm, rounded corners}
+]
+
+% Caixa principal (ajustada)
+%\node[dashedbox, minimum width=11cm, minimum height=6cm, 
+   %   label={[yshift=3cm]above:\normalsize\textbf{OPAL SYSTEM}}] (system) {};
+
+% Nós principais
+\node[box] (frontend) at (-3,1) {Frontend\\(User UI)};
+\node[box, right=1.8cm of frontend] (backend) {Backend\\(Orquestração)};
+\node[box, right=1.8cm of backend] (llm) {LLM API\\(LLaMA)};
+\node[box, below=1.8cm of backend] (db) {Database\\(MongoDB)};
+
+% Setas bidirecionais
+\draw[arrow] (frontend) -- (backend);
+\draw[arrow] (backend) -- (llm);
+\draw[arrow] (backend) -- (db);
+\draw[arrow] (llm) |- (db);
+\draw[arrow] (db) -| (frontend);
+
+% Loop de feedback
+\node[below=1.4cm of db, font=\small\sffamily] (label) {(Feedback Loop)};
+%\draw[dashed, thick, blue!70!black] 
+   % ($(frontend.south west)+(0,-0.2)$) -| 
+  %  ($(llm.south east)+(0,-0.2)$) |- 
+   % (frontend.south west);
+
+\end{tikzpicture}
+
+
+
+
+\end{frame}
+
+%--------------------------------------------------------------------
+\begin{frame}{Diagramas de Back-end}
+
+\end{frame}
+
+\begin{frame}{Diagramas de Back-end}
+
+\end{frame}
+
+\begin{frame}{Agentes Langfuse}
+
+\end{frame}
+
+%--------------------------------------------------------------------
+\section{Expansão e Features}
+\begin{frame}{Mudanças}
+    
+\begin{itemize}
+    \item Implementação de estudo linguístico e intercomunicação Copilot $\longleftrightarrow$ Llama (Raja Vavekanand, Kira Sam 2024) (Weiwei Chu et. al. 2025) (Martha Palmer et. al 2024)
+    \item Exploração de novas estruturas de prompt (Barry Dauphin et. al 2025) (Sivarajkumar et. al 2024) (Maia Polo et. al 2024)
+    \item Ampliação dos dados de treinamento (Jira Source Dataset)
+\end{itemize}
+
+% 4 - Estimativas:
+    % Entendimento do Capability e das hierarquias de informação para Engenharia de Prompt (SP21) (+- 6 pontos)
+    % Engenharia de Prompt com implementação de estrutura 2 e 3 de 6 (+- 6 pontos)
+
+    % Treinamento do modelo e evaluation de feedback SP 22 (+- 10 pontos)
+
+
+% 5 - COMO SE TESTA ISSO?
+\end{frame}
+
+%--------------------------------------------------------------------
+\begin{frame}{Estimativa de Implementação}
+\begin{itemize}
+  \item \textbf Documentação e esquematização de hierarquias de informação para engenharia de prompt (SP21 $\pm 6 \;\text{pontos}$)
+  \item Teste de prompt via scoring (BLEU, ROUGE, BERTScore) e \textit{ranking model}\\
+ \begin{equation*}
+     \mathbf{score}(r_i) = \alpha \times \text{semelhança} + \beta \times (1/\text{perplexidade}) + \gamma \times \text{feedback humano}
+ \end{equation*}
+  (SP21 $\pm 6 \;\text{pontos}$)
+  \item Treinamento de modelo e evaluation feedback (SP22 $\pm 10 \;\text{pontos}$)
+\end{itemize}
+
+\end{frame}
+
+%--------------------------------------------------------------------
+
+%--------------------------------------------------------------------
+
+
+%--------------------------------------------------------------------
+
+%--------------------------------------------------------------------
+
+
+
+%--------------------------------------------------------------------
+
+
+%--------------------------------------------------------------------
+
+
+
+
+%--------------------------------------------------------------------
+
+
+%--------------------------------------------------------------------
+
+%--------------------------------------------------------------------
+\end{document}
